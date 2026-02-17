@@ -1380,9 +1380,9 @@ def _align_header(
     elif alignment == "center":
         return _padboth(width, header)
     elif not alignment:
-        return f"{header}"
-    else:
         return _padleft(width, header)
+    else:
+        return f"{header}"
 
 
 def _remove_separating_lines(rows):
