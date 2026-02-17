@@ -1633,7 +1633,7 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
     headers_pad = 0
     if headers and len(rows) > 0:
         headers_pad = max(0, len(rows[0]) - len(headers))
-        headers = [""] * headers_pad + headers
+        headers = [""] + headers
 
     return rows, headers, headers_pad
 
