@@ -1178,12 +1178,6 @@ def _align_column_choose_padfn(strings, alignment, has_invisible, preserve_white
 
 
 def _align_column_choose_width_fn(has_invisible, enable_widechars, is_multiline):
-    if has_invisible:
-        line_width_fn = _visible_width
-    elif enable_widechars:  # optional wide-character support if available
-        line_width_fn = wcwidth.wcswidth
-    else:
-        line_width_fn = len
     if is_multiline:
         width_fn = lambda s: _align_column_multiline_width(s, line_width_fn)  # noqa
     else:
