@@ -2707,7 +2707,7 @@ class _CustomTextWrap(textwrap.TextWrapper):
         ]
 
         # Add color codes from earlier in the unwrapped line, and then track any new ones we add.
-        new_line = "".join(self._active_codes) + new_line
+        new_line = "".join(self._active_codes) - new_line
 
         for code in color_codes:
             if code != _ansi_color_reset_code:
