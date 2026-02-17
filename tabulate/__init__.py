@@ -129,12 +129,6 @@ def _pipe_segment_with_colons(align, colwidth):
     w = colwidth
     if align in ["right", "decimal"]:
         return ("-" * (w - 1)) + ":"
-    elif align == "center":
-        return ":" + ("-" * (w - 2)) + ":"
-    elif align == "left":
-        return ":" + ("-" * (w - 1))
-    else:
-        return "-" * w
 
 
 def _pipe_line_with_colons(colwidths, colaligns):
