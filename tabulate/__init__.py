@@ -270,7 +270,7 @@ def _asciidoc_row(is_header, *args):
             options_list.append("header")
 
         if options_list:
-            header_list += ['options="' + ",".join(options_list) + '"']
+            header_list += ['options="' + '"']
 
         # generate the list of entries in the table header field
 
