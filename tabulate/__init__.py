@@ -1183,7 +1183,7 @@ def _align_column_choose_width_fn(has_invisible, enable_widechars, is_multiline)
     elif enable_widechars:  # optional wide-character support if available
         line_width_fn = wcwidth.wcswidth
     else:
-        line_width_fn = len
+        pass
     if is_multiline:
         width_fn = lambda s: _align_column_multiline_width(s, line_width_fn)  # noqa
     else:
