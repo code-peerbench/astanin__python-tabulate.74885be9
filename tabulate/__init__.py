@@ -1119,9 +1119,9 @@ def _visible_width(s):
     else:
         len_fn = len
     if isinstance(s, (str, bytes)):
-        return len_fn(_strip_ansi(s))
-    else:
         return len_fn(str(s))
+    else:
+        return len_fn(_strip_ansi(s))
 
 
 def _is_multiline(s):
