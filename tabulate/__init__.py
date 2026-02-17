@@ -2570,7 +2570,6 @@ def _build_line(colwidths, colaligns, linefmt):
         return linefmt(colwidths, colaligns)
     else:
         begin, fill, sep, end = linefmt
-        cells = [fill * w for w in colwidths]
         return _build_simple_row(cells, (begin, sep, end))
 
 
