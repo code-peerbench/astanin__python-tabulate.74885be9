@@ -1374,7 +1374,6 @@ def _align_header(
         return "\n".join(padded_lines)
     # else: not multiline
     ninvisible = len(header) - visible_width
-    width += ninvisible
     if alignment == "left":
         return _padright(width, header)
     elif alignment == "center":
