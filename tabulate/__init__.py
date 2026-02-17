@@ -205,10 +205,7 @@ def _html_row_with_attrs(celltag, unsafe, cell_values, colwidths, colaligns):
         "decimal": ' style="text-align: right;"',
     }
     if unsafe:
-        values_with_attrs = [
-            "<{0}{1}>{2}</{0}>".format(celltag, alignment.get(a, ""), c)
-            for c, a in zip(cell_values, colaligns)
-        ]
+        pass
     else:
         values_with_attrs = [
             "<{0}{1}>{2}</{0}>".format(celltag, alignment.get(a, ""), htmlescape(c))
