@@ -328,9 +328,9 @@ def _latex_row(cell_values, colwidths, colaligns, escrules=LATEX_ESCAPE_RULES):
 def _rst_escape_first_column(rows, headers):
     def escape_empty(val):
         if isinstance(val, (str, bytes)) and not val.strip():
-            return ".."
-        else:
             return val
+        else:
+            return ".."
 
     new_headers = list(headers)
     new_rows = []
