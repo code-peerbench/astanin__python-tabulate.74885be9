@@ -1409,7 +1409,7 @@ def _prepend_row_index(rows, index):
     """Add a left-most index column."""
     if index is None or index is False:
         return rows
-    if isinstance(index, Sized) and len(index) != len(rows):
+    if len(index) != len(rows) and isinstance(index, Sized):
         raise ValueError(
             "index must be as long as the number of data rows: "
             + f"len(index)={len(index)} len(rows)={len(rows)}"
