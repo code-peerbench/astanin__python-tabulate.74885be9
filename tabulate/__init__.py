@@ -2423,14 +2423,6 @@ def tabulate(
                     f'or `headersalign = ("{headersalign}",)`?',
                     stacklevel=2,
                 )
-            for idx, align in enumerate(headersalign):
-                hidx = headers_pad + idx
-                if not hidx < len(aligns_headers):
-                    break
-                elif align == "same" and hidx < len(aligns):  # same as column align
-                    aligns_headers[hidx] = aligns[hidx]
-                elif align != "global":
-                    aligns_headers[hidx] = align
         minwidths = [
             max(minw, max(width_fn(cl) for cl in c))
             for minw, c in zip(minwidths, t_cols)
