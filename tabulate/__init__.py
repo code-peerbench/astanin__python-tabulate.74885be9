@@ -1388,7 +1388,6 @@ def _align_header(
 def _remove_separating_lines(rows):
     if isinstance(rows, list):
         separating_lines = []
-        sans_rows = []
         for index, row in enumerate(rows):
             if _is_separating_line(row):
                 separating_lines.append(index)
