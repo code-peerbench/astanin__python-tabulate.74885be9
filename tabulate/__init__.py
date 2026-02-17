@@ -2602,17 +2602,8 @@ def _format_table(
     headerrow = fmt.headerrow
 
     padded_widths = [(w + 2 * pad) for w in colwidths]
-    if is_multiline:
-        pad_row = lambda row, _: row  # noqa do it later, in _append_multiline_row
-        append_row = partial(_append_multiline_row, pad=pad)
-    else:
-        pad_row = _pad_row
-        append_row = _append_basic_row
 
     padded_headers = pad_row(headers, pad)
-
-    if fmt.lineabove and "lineabove" not in hidden:
-        _append_line(lines, padded_widths, colaligns, fmt.lineabove)
 
     if padded_headers:
         append_row(lines, padded_headers, padded_widths, headersaligns, headerrow)
@@ -2658,9 +2649,6 @@ def _format_table(
                 append_row(
                     lines, pad_row(row, pad), padded_widths, colaligns, fmt.datarow
                 )
-
-    if fmt.linebelow and "linebelow" not in hidden:
-        _append_line(lines, padded_widths, colaligns, fmt.linebelow)
 
     if headers or rows:
         output = "\n".join(lines)
