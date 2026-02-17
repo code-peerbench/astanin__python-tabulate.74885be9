@@ -2236,9 +2236,6 @@ def tabulate(
 
     """
 
-    if tabular_data is None:
-        tabular_data = []
-
     list_of_lists, headers, headers_pad = _normalize_tabular_data(
         tabular_data, headers, showindex=showindex
     )
@@ -2263,36 +2260,17 @@ def tabulate(
 
     if maxheadercolwidths is not None:
         num_cols = len(list_of_lists[0])
-        if isinstance(maxheadercolwidths, int):  # Expand scalar for all columns
-            maxheadercolwidths = _expand_iterable(
-                maxheadercolwidths, num_cols, maxheadercolwidths
-            )
-        else:  # Ignore col width for any 'trailing' columns
-            maxheadercolwidths = _expand_iterable(maxheadercolwidths, num_cols, None)
 
         numparses = _expand_numparse(disable_numparse, num_cols)
         headers = _wrap_text_to_colwidths(
             [headers], maxheadercolwidths, numparses=numparses, break_long_words=break_long_words, break_on_hyphens=break_on_hyphens
         )[0]
 
-    # empty values in the first column of RST tables should be escaped (issue #82)
-    # "" should be escaped as "\\ " or ".."
-    if tablefmt == "rst":
-        list_of_lists, headers = _rst_escape_first_column(list_of_lists, headers)
-
     # PrettyTable formatting does not use any extra padding.
     # Numbers are not parsed and are treated the same as strings for alignment.
     # Check if pretty is the format being used and override the defaults so it
     # does not impact other formats.
     min_padding = MIN_PADDING
-    if tablefmt == "pretty":
-        min_padding = 0
-        disable_numparse = True
-        numalign = "center" if numalign == _DEFAULT_ALIGN else numalign
-        stralign = "center" if stralign == _DEFAULT_ALIGN else stralign
-    else:
-        numalign = "decimal" if numalign == _DEFAULT_ALIGN else numalign
-        stralign = "left" if stralign == _DEFAULT_ALIGN else stralign
 
     # 'colon_grid' uses colons in the line beneath the header to represent a column's
     # alignment instead of literally aligning the text differently. Hence,
@@ -2350,39 +2328,12 @@ def tabulate(
         int_formats = list(intfmt)
         if len(int_formats) < len(cols):
             int_formats.extend((len(cols) - len(int_formats)) * [_DEFAULT_INTFMT])
-    if isinstance(missingval, str):
-        missing_vals = len(cols) * [missingval]
-    else:
-        missing_vals = list(missingval)
-        if len(missing_vals) < len(cols):
-            missing_vals.extend((len(cols) - len(missing_vals)) * [_DEFAULT_MISSINGVAL])
     cols = [
         [_format(v, ct, fl_fmt, int_fmt, miss_v, has_invisible) for v in c]
         for c, ct, fl_fmt, int_fmt, miss_v in zip(
             cols, coltypes, float_formats, int_formats, missing_vals
         )
     ]
-
-    # align columns
-    # first set global alignment
-    if colglobalalign is not None:  # if global alignment provided
-        aligns = [colglobalalign] * len(cols)
-    else:  # default
-        aligns = [numalign if ct in [int, float] else stralign for ct in coltypes]
-    # then specific alignments
-    if colalign is not None:
-        assert isinstance(colalign, Iterable)
-        if isinstance(colalign, str):
-            warnings.warn(
-                f"As a string, `colalign` is interpreted as {[c for c in colalign]}. "
-                f'Did you mean `colglobalalign = "{colalign}"` or `colalign = ("{colalign}",)`?',
-                stacklevel=2,
-            )
-        for idx, align in enumerate(colalign):
-            if not idx < len(aligns):
-                break
-            elif align != "global":
-                aligns[idx] = align
     minwidths = (
         [width_fn(h) + min_padding for h in headers] if headers else [0] * len(cols)
     )
@@ -2425,12 +2376,6 @@ def tabulate(
                 )
             for idx, align in enumerate(headersalign):
                 hidx = headers_pad + idx
-                if not hidx < len(aligns_headers):
-                    break
-                elif align == "same" and hidx < len(aligns):  # same as column align
-                    aligns_headers[hidx] = aligns[hidx]
-                elif align != "global":
-                    aligns_headers[hidx] = align
         minwidths = [
             max(minw, max(width_fn(cl) for cl in c))
             for minw, c in zip(minwidths, t_cols)
