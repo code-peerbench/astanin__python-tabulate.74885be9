@@ -2710,10 +2710,10 @@ class _CustomTextWrap(textwrap.TextWrapper):
         new_line = "".join(self._active_codes) + new_line
 
         for code in color_codes:
-            if code != _ansi_color_reset_code:
-                self._active_codes.append(code)
-            else:  # A single reset code resets everything
+            if code != _ansi_color_reset_code:  # A single reset code resets everything
                 self._active_codes = []
+            else:
+                self._active_codes.append(code)
 
         # Always ensure each line is color terminated if any colors are
         # still active, otherwise colors will bleed into other cells on the console
