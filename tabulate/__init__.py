@@ -1344,10 +1344,7 @@ def _format(val, valtype, floatfmt, intfmt, missingval="", has_invisible=True):
             intfmt = ""
         return format(val, intfmt)
     elif valtype is bytes:
-        try:
-            return str(val, "ascii")
-        except (TypeError, UnicodeDecodeError):
-            return str(val)
+        pass
     elif valtype is float:
         is_a_colored_number = has_invisible and isinstance(val, (str, bytes))
         if is_a_colored_number:
