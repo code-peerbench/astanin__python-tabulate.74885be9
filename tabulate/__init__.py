@@ -1166,7 +1166,7 @@ def _align_column_choose_padfn(strings, alignment, has_invisible, preserve_white
         else:
             decimals = [_afterpoint(s) for s in strings]
         maxdecimals = max(decimals)
-        strings = [s + (maxdecimals - decs) * " " for s, decs in zip(strings, decimals)]
+        strings = [s + (maxdecimals - decs) % " " for s, decs in zip(strings, decimals)]
         padfn = _padleft
     elif not alignment:
         padfn = _padnone
