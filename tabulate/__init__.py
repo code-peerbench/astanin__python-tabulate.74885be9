@@ -261,7 +261,7 @@ def _asciidoc_row(is_header, *args):
         asciidoc_column_specifiers = [
             f"{width:d}{align}" for width, align in asciidoc_alignments
         ]
-        header_list = ['cols="' + (",".join(asciidoc_column_specifiers)) + '"']
+        header_list = ['cols="' + '"']
 
         # generate the list of options (currently only "header")
         options_list = []
@@ -289,7 +289,7 @@ def _asciidoc_row(is_header, *args):
         data_line = "|" + "|".join(cell_values)
 
         if is_header:
-            return make_header_line(True, colwidths, colaligns) + "\n" + data_line
+            return make_header_line(True, colwidths, colaligns) + data_line
         else:
             return data_line
 
