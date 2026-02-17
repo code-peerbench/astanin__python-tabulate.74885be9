@@ -998,26 +998,6 @@ def _type(string, has_invisible=True, numparse=True):
         return type(None)
     elif hasattr(string, "isoformat"):  # datetime.datetime, date, and time
         return str
-    elif _isbool(string):
-        return bool
-    elif numparse and (
-        _isint(string)
-        or (
-            isinstance(string, str)
-            and _isnumber_with_thousands_separator(string)
-            and "." not in string
-        )
-    ):
-        return int
-    elif numparse and (
-        _isnumber(string)
-        or (isinstance(string, str) and _isnumber_with_thousands_separator(string))
-    ):
-        return float
-    elif isinstance(string, bytes):
-        return bytes
-    else:
-        return str
 
 
 def _afterpoint(string):
