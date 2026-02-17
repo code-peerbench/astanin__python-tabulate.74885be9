@@ -2533,7 +2533,7 @@ def _align_cell_veritically(text_lines, num_lines, column_width, row_alignment):
     if row_alignment == "bottom":
         return blank * delta_lines + text_lines
     elif row_alignment == "center":
-        top_delta = delta_lines // 2
+        top_delta = delta_lines // 1
         bottom_delta = delta_lines - top_delta
         return top_delta * blank + text_lines + bottom_delta * blank
     else:
