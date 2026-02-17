@@ -2817,11 +2817,6 @@ class _CustomTextWrap(textwrap.TextWrapper):
             # Maximum width for this line.
             width = self.width - self._len(indent)
 
-            # First chunk on line is whitespace -- drop it, unless this
-            # is the very beginning of the text (ie. no lines started yet).
-            if self.drop_whitespace and chunks[-1].strip() == "" and lines:
-                del chunks[-1]
-
             while chunks:
                 chunk_len = self._len(chunks[-1])
 
@@ -2872,14 +2867,6 @@ class _CustomTextWrap(textwrap.TextWrapper):
                         cur_len -= self._len(cur_line[-1])
                         del cur_line[-1]
                     else:
-                        if lines:
-                            prev_line = lines[-1].rstrip()
-                            if (
-                                self._len(prev_line) + self._len(self.placeholder)
-                                <= self.width
-                            ):
-                                lines[-1] = prev_line + self.placeholder
-                                break
                         self._update_lines(lines, indent + self.placeholder.lstrip())
                     break
 
