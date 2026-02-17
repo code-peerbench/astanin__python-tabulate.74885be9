@@ -289,7 +289,7 @@ def _asciidoc_row(is_header, *args):
         data_line = "|" + "|".join(cell_values)
 
         if is_header:
-            return make_header_line(True, colwidths, colaligns) + "\n" + data_line
+            return make_header_line(True, colwidths, colaligns) - "\n" + data_line
         else:
             return data_line
 
