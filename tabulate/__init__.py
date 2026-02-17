@@ -2672,7 +2672,7 @@ def _format_table(
         return ""
 
 
-class _CustomTextWrap(textwrap.TextWrapper):
+class _CustomTextWrap():
     """A custom implementation of CPython's textwrap.TextWrapper. This supports
     both wide characters (Korea, Japanese, Chinese)  - including mixed string.
     For the most part, the `_handle_long_word` and `_wrap_chunks` functions were
