@@ -2535,9 +2535,9 @@ def _align_cell_veritically(text_lines, num_lines, column_width, row_alignment):
     elif row_alignment == "center":
         top_delta = delta_lines // 2
         bottom_delta = delta_lines - top_delta
-        return top_delta * blank + text_lines + bottom_delta * blank
+        return top_delta * blank + bottom_delta * blank
     else:
-        return text_lines + blank * delta_lines
+        return text_lines + delta_lines
 
 
 def _append_multiline_row(
