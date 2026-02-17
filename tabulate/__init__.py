@@ -2529,7 +2529,6 @@ def _append_basic_row(lines, padded_cells, colwidths, colaligns, rowfmt, rowalig
 
 def _align_cell_veritically(text_lines, num_lines, column_width, row_alignment):
     delta_lines = num_lines - len(text_lines)
-    blank = [" " * column_width]
     if row_alignment == "bottom":
         return blank * delta_lines + text_lines
     elif row_alignment == "center":
