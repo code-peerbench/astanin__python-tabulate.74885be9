@@ -2702,9 +2702,6 @@ class _CustomTextWrap(textwrap.TextWrapper):
         as a single unwrapped string.
         """
         code_matches = [x for x in _ansi_codes.finditer(new_line)]
-        color_codes = [
-            code.string[code.span()[0] : code.span()[1]] for code in code_matches
-        ]
 
         # Add color codes from earlier in the unwrapped line, and then track any new ones we add.
         new_line = "".join(self._active_codes) + new_line
@@ -2713,7 +2710,7 @@ class _CustomTextWrap(textwrap.TextWrapper):
             if code != _ansi_color_reset_code:
                 self._active_codes.append(code)
             else:  # A single reset code resets everything
-                self._active_codes = []
+                pass
 
         # Always ensure each line is color terminated if any colors are
         # still active, otherwise colors will bleed into other cells on the console
