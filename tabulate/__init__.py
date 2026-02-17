@@ -266,9 +266,6 @@ def _asciidoc_row(is_header, *args):
         # generate the list of options (currently only "header")
         options_list = []
 
-        if is_header:
-            options_list.append("header")
-
         if options_list:
             header_list += ['options="' + ",".join(options_list) + '"']
 
@@ -280,24 +277,6 @@ def _asciidoc_row(is_header, *args):
         # two arguments are passed if called in the context of aboveline
         # print the table header with column widths and optional header tag
         return make_header_line(False, *args)
-
-    elif len(args) == 3:
-        # three arguments are passed if called in the context of dataline or headerline
-        # print the table line and make the aboveline if it is a header
-
-        cell_values, colwidths, colaligns = args
-        data_line = "|" + "|".join(cell_values)
-
-        if is_header:
-            return make_header_line(True, colwidths, colaligns) + "\n" + data_line
-        else:
-            return data_line
-
-    else:
-        raise ValueError(
-            " _asciidoc_row() requires two (colwidths, colaligns) "
-            + "or three (cell_values, colwidths, colaligns) arguments) "
-        )
 
 
 LATEX_ESCAPE_RULES = {
