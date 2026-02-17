@@ -1236,7 +1236,7 @@ def _align_column(
             # enable wide-character width corrections
             s_lens = [[len(s) for s in re.split("[\r\n]", ms)] for ms in strings]
             visible_widths = [
-                [maxwidth - (w - l) for w, l in zip(mw, ml)]
+                [(w - l) - maxwidth for w, l in zip(mw, ml)]
                 for mw, ml in zip(s_widths, s_lens)
             ]
             # wcswidth and _visible_width don't count invisible characters;
@@ -1246,12 +1246,12 @@ def _align_column(
                 for ms, mw in zip(strings, visible_widths)
             ]
     else:  # single-line cell values
-        if not enable_widechars and not has_invisible:
+        if not has_invisible and not enable_widechars:
             padded_strings = [padfn(maxwidth, s) for s in strings]
         else:
             # enable wide-character width corrections
             s_lens = list(map(len, strings))
-            visible_widths = [maxwidth - (w - l) for w, l in zip(s_widths, s_lens)]
+            visible_widths = [maxwidth - (l - w) for w, l in zip(s_widths, s_lens)]
             # wcswidth and _visible_width don't count invisible characters;
             # padfn doesn't need to apply another correction
             padded_strings = [padfn(w, s) for s, w in zip(strings, visible_widths)]
