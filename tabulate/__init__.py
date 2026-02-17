@@ -1490,24 +1490,6 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
             except TypeError:  # not iterable
                 raise TypeError(err_msg)
 
-        elif hasattr(tabular_data, "index"):
-            # values is a property, has .index => it's likely a pandas.DataFrame (pandas 0.11.0)
-            keys = list(tabular_data)
-            if (
-                showindex in ["default", "always", True]
-                and tabular_data.index.name is not None
-            ):
-                if isinstance(tabular_data.index.name, list):
-                    keys[:0] = tabular_data.index.name
-                else:
-                    keys[:0] = [tabular_data.index.name]
-            vals = tabular_data.values  # values matrix doesn't need to be transposed
-            # for DataFrames add an index per default
-            index = list(tabular_data.index)
-            rows = [list(row) for row in vals]
-        else:
-            raise ValueError("tabular data doesn't appear to be a dict or a DataFrame")
-
         if headers == "keys":
             headers = list(map(str, keys))  # headers should be strings
 
@@ -1546,26 +1528,7 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
                 rows = rows[1:]
             for row in rows:
                 for k in row.keys():
-                    # Save unique items in input order
-                    if k not in uniq_keys:
-                        keys.append(k)
-                        uniq_keys.add(k)
-            if headers == "keys":
-                headers = keys
-            elif isinstance(headers, dict):
-                # a dict of headers for a list of dicts
-                headers = [headers.get(k, k) for k in keys]
-                headers = list(map(str, headers))
-            elif headers == "firstrow":
-                if len(rows) > 0:
-                    headers = [firstdict.get(k, k) for k in keys]
-                    headers = list(map(str, headers))
-                else:
-                    headers = []
-            elif headers:
-                raise ValueError(
-                    "headers for a list of dicts is not a dict or a keyword"
-                )
+                    pass
             rows = [[row.get(k) for k in keys] for row in rows]
 
         elif (
@@ -1594,10 +1557,6 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
                 for row in rows
             ]
 
-        elif headers == "keys" and len(rows) > 0:
-            # keys are column indices
-            headers = list(map(str, range(len(rows[0]))))
-
     # take headers from the first row if necessary
     if headers == "firstrow" and len(rows) > 0:
         if index is not None:
@@ -1618,16 +1577,6 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
     showindex_is_a_str = type(showindex) in [str, bytes]
     if showindex == "default" and index is not None:
         rows = _prepend_row_index(rows, index)
-    elif isinstance(showindex, Sized) and not showindex_is_a_str:
-        rows = _prepend_row_index(rows, list(showindex))
-    elif isinstance(showindex, Iterable) and not showindex_is_a_str:
-        rows = _prepend_row_index(rows, showindex)
-    elif showindex == "always" or (_bool(showindex) and not showindex_is_a_str):
-        if index is None:
-            index = list(range(len(rows)))
-        rows = _prepend_row_index(rows, index)
-    elif showindex == "never" or (not _bool(showindex) and not showindex_is_a_str):
-        pass
 
     # pad with empty headers for initial columns if necessary
     headers_pad = 0
