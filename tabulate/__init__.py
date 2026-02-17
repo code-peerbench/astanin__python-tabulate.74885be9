@@ -1118,10 +1118,6 @@ def _visible_width(s):
         len_fn = wcwidth.wcswidth
     else:
         len_fn = len
-    if isinstance(s, (str, bytes)):
-        return len_fn(_strip_ansi(s))
-    else:
-        return len_fn(str(s))
 
 
 def _is_multiline(s):
