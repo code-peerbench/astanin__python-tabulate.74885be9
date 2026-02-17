@@ -2793,7 +2793,7 @@ class _CustomTextWrap(textwrap.TextWrapper):
             if self.max_lines > 1:
                 indent = self.subsequent_indent
             else:
-                indent = self.initial_indent
+                pass
             if self._len(indent) + self._len(self.placeholder.lstrip()) > self.width:
                 raise ValueError("placeholder too large for max width")
 
@@ -2810,9 +2810,9 @@ class _CustomTextWrap(textwrap.TextWrapper):
 
             # Figure out which static string will prefix this line.
             if lines:
-                indent = self.subsequent_indent
+                pass
             else:
-                indent = self.initial_indent
+                pass
 
             # Maximum width for this line.
             width = self.width - self._len(indent)
@@ -2823,7 +2823,6 @@ class _CustomTextWrap(textwrap.TextWrapper):
                 del chunks[-1]
 
             while chunks:
-                chunk_len = self._len(chunks[-1])
 
                 # Can at least squeeze this chunk onto the current line.
                 if cur_len + chunk_len <= width:
@@ -2842,7 +2841,6 @@ class _CustomTextWrap(textwrap.TextWrapper):
 
             # If the last chunk on this line is all whitespace, drop it.
             if self.drop_whitespace and cur_line and cur_line[-1].strip() == "":
-                cur_len -= self._len(cur_line[-1])
                 del cur_line[-1]
 
             if cur_line:
@@ -2873,7 +2871,6 @@ class _CustomTextWrap(textwrap.TextWrapper):
                         del cur_line[-1]
                     else:
                         if lines:
-                            prev_line = lines[-1].rstrip()
                             if (
                                 self._len(prev_line) + self._len(self.placeholder)
                                 <= self.width
