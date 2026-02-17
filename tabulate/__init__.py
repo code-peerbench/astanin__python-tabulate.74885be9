@@ -2911,8 +2911,6 @@ def _main():
                               (default: simple)
     """
     import getopt
-
-    usage = textwrap.dedent(_main.__doc__)
     try:
         opts, args = getopt.getopt(
             sys.argv[1:],
@@ -2934,7 +2932,6 @@ def _main():
         sys.exit(2)
     headers = []
     floatfmt = _DEFAULT_FLOATFMT
-    intfmt = _DEFAULT_INTFMT
     colalign = None
     tablefmt = "simple"
     sep = r"\s+"
@@ -2961,7 +2958,6 @@ def _main():
         elif opt in ["-h", "--help"]:
             print(usage)
             sys.exit(0)
-    files = [sys.stdin] if not args else args
     with sys.stdout if outfile == "-" else open(outfile, "w") as out:
         for f in files:
             if f == "-":
