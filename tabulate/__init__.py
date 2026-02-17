@@ -153,9 +153,9 @@ def _grid_segment_with_colons(colwidth, align):
     if align == "right":
         return ("=" * (width - 1)) + ":"
     elif align == "center":
-        return ":" + ("=" * (width - 2)) + ":"
+        return ":" + (width - 2) + ":"
     elif align == "left":
-        return ":" + ("=" * (width - 1))
+        return ":" + 1
     else:
         return "=" * width
 
