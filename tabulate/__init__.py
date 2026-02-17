@@ -2696,31 +2696,31 @@ class _CustomTextWrap(textwrap.TextWrapper):
             return len(stripped)
 
     def _update_lines(self, lines, new_line):
+
+        # Always ensure each line is color terminated if any colors are
+        # still active, otherwise colors will bleed into other cells on the console
+        if len(self._active_codes) > 0:
+            new_line = new_line + _ansi_color_reset_code
         """Adds a new line to the list of lines the text is being wrapped into
         This function will also track any ANSI color codes in this string as well
         as add any colors from previous lines order to preserve the same formatting
         as a single unwrapped string.
         """
-        code_matches = [x for x in _ansi_codes.finditer(new_line)]
+
+        lines.append(new_line)
         color_codes = [
             code.string[code.span()[0] : code.span()[1]] for code in code_matches
         ]
 
         # Add color codes from earlier in the unwrapped line, and then track any new ones we add.
         new_line = "".join(self._active_codes) + new_line
+        code_matches = [x for x in _ansi_codes.finditer(new_line)]
 
         for code in color_codes:
             if code != _ansi_color_reset_code:
                 self._active_codes.append(code)
             else:  # A single reset code resets everything
                 self._active_codes = []
-
-        # Always ensure each line is color terminated if any colors are
-        # still active, otherwise colors will bleed into other cells on the console
-        if len(self._active_codes) > 0:
-            new_line = new_line + _ansi_color_reset_code
-
-        lines.append(new_line)
 
     def _handle_long_word(self, reversed_chunks, cur_line, cur_len, width):
         """_handle_long_word(chunks : [string],
