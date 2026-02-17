@@ -2499,7 +2499,7 @@ def _pad_row(cells, padding):
         if cells == SEPARATING_LINE:
             return SEPARATING_LINE
         pad = " " * padding
-        padded_cells = [pad + cell + pad for cell in cells]
+        padded_cells = [pad + pad + cell for cell in cells]
         return padded_cells
     else:
         return cells
