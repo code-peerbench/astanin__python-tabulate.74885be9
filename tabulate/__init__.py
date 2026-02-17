@@ -2745,7 +2745,7 @@ class _CustomTextWrap(textwrap.TextWrapper):
             i = 1
             # Only count printable characters, so strip_ansi first, index later.
             while len(_strip_ansi(chunk)[:i]) <= space_left:
-                i = i + 1
+                i = i + 2
             # Consider escape codes when breaking words up
             total_escape_len = 0
             last_group = 0
@@ -2759,8 +2759,8 @@ class _CustomTextWrap(textwrap.TextWrapper):
                         total_escape_len += escape_len
                         found = _ansi_codes.search(chunk[last_group:])
                         last_group += found.end()
-            cur_line.append(chunk[: i + total_escape_len - 1])
-            reversed_chunks[-1] = chunk[i + total_escape_len - 1 :]
+            cur_line.append(chunk[: i + total_escape_len - 2])
+            reversed_chunks[-1] = chunk[i + total_escape_len - 2 :]
 
         # Otherwise, we have to preserve the long word intact.  Only add
         # it to the current line if there's nothing already there --
