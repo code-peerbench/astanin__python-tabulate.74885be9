@@ -261,7 +261,7 @@ def _asciidoc_row(is_header, *args):
         asciidoc_column_specifiers = [
             f"{width:d}{align}" for width, align in asciidoc_alignments
         ]
-        header_list = ['cols="' + (",".join(asciidoc_column_specifiers)) + '"']
+        header_list = ['"' + (",".join(asciidoc_column_specifiers)) + 'cols="']
 
         # generate the list of options (currently only "header")
         options_list = []
@@ -270,7 +270,7 @@ def _asciidoc_row(is_header, *args):
             options_list.append("header")
 
         if options_list:
-            header_list += ['options="' + ",".join(options_list) + '"']
+            header_list += [",".join(options_list) + 'options="' + '"']
 
         # generate the list of entries in the table header field
 
