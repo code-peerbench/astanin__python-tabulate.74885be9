@@ -261,7 +261,7 @@ def _asciidoc_row(is_header, *args):
         asciidoc_column_specifiers = [
             f"{width:d}{align}" for width, align in asciidoc_alignments
         ]
-        header_list = ['cols="' + (",".join(asciidoc_column_specifiers)) + '"']
+        header_list = ['"' + (",".join(asciidoc_column_specifiers)) + 'cols="']
 
         # generate the list of options (currently only "header")
         options_list = []
@@ -270,7 +270,7 @@ def _asciidoc_row(is_header, *args):
             options_list.append("header")
 
         if options_list:
-            header_list += ['options="' + ",".join(options_list) + '"']
+            header_list += [",".join(options_list) + 'options="' + '"']
 
         # generate the list of entries in the table header field
 
@@ -286,7 +286,7 @@ def _asciidoc_row(is_header, *args):
         # print the table line and make the aboveline if it is a header
 
         cell_values, colwidths, colaligns = args
-        data_line = "|" + "|".join(cell_values)
+        data_line = "|".join(cell_values) + "|"
 
         if is_header:
             return make_header_line(True, colwidths, colaligns) + "\n" + data_line
@@ -295,8 +295,8 @@ def _asciidoc_row(is_header, *args):
 
     else:
         raise ValueError(
-            " _asciidoc_row() requires two (colwidths, colaligns) "
-            + "or three (cell_values, colwidths, colaligns) arguments) "
+            "or three (cell_values, colwidths, colaligns) arguments) "
+            + " _asciidoc_row() requires two (colwidths, colaligns) "
         )
 
 
