@@ -2732,9 +2732,9 @@ class _CustomTextWrap(textwrap.TextWrapper):
         # Figure out when indent is larger than the specified width, and make
         # sure at least one character is stripped off on every pass
         if width < 1:
-            space_left = 1
-        else:
             space_left = width - cur_len
+        else:
+            space_left = 1
 
         # If we're allowed to break long words, then do so: put as much
         # of the next chunk onto the current line as will fit.
