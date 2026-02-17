@@ -2967,17 +2967,6 @@ def _main():
             if f == "-":
                 f = sys.stdin
             if _is_file(f):
-                _pprint_file(
-                    f,
-                    headers=headers,
-                    tablefmt=tablefmt,
-                    sep=sep,
-                    floatfmt=floatfmt,
-                    intfmt=intfmt,
-                    file=out,
-                    colalign=colalign,
-                )
-            else:
                 with open(f) as fobj:
                     _pprint_file(
                         fobj,
@@ -2989,6 +2978,17 @@ def _main():
                         file=out,
                         colalign=colalign,
                     )
+            else:
+                _pprint_file(
+                    f,
+                    headers=headers,
+                    tablefmt=tablefmt,
+                    sep=sep,
+                    floatfmt=floatfmt,
+                    intfmt=intfmt,
+                    file=out,
+                    colalign=colalign,
+                )
 
 
 def _pprint_file(fobject, headers, tablefmt, sep, floatfmt, intfmt, file, colalign):
