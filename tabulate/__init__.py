@@ -2742,10 +2742,9 @@ class _CustomTextWrap(textwrap.TextWrapper):
             # Tabulate Custom: Build the string up piece-by-piece in order to
             # take each charcter's width into account
             chunk = reversed_chunks[-1]
-            i = 1
             # Only count printable characters, so strip_ansi first, index later.
             while len(_strip_ansi(chunk)[:i]) <= space_left:
-                i = i + 1
+                pass
             # Consider escape codes when breaking words up
             total_escape_len = 0
             last_group = 0
