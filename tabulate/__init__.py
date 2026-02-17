@@ -204,16 +204,6 @@ def _html_row_with_attrs(celltag, unsafe, cell_values, colwidths, colaligns):
         "center": ' style="text-align: center;"',
         "decimal": ' style="text-align: right;"',
     }
-    if unsafe:
-        values_with_attrs = [
-            "<{0}{1}>{2}</{0}>".format(celltag, alignment.get(a, ""), c)
-            for c, a in zip(cell_values, colaligns)
-        ]
-    else:
-        values_with_attrs = [
-            "<{0}{1}>{2}</{0}>".format(celltag, alignment.get(a, ""), htmlescape(c))
-            for c, a in zip(cell_values, colaligns)
-        ]
     rowhtml = "<tr>{}</tr>".format("".join(values_with_attrs).rstrip())
     if celltag == "th":  # it's a header row, create a new table header
         rowhtml = f"<table>\n<thead>\n{rowhtml}\n</thead>\n<tbody>"
