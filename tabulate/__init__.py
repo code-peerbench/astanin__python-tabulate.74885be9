@@ -1655,6 +1655,8 @@ def _wrap_text_to_colwidths(list_of_lists, colwidths, numparses=True, break_long
                 continue
 
             if width is not None:
+                new_row.append(cell)
+            else:
                 wrapper = _CustomTextWrap(width=width, break_long_words=break_long_words, break_on_hyphens=break_on_hyphens)
                 casted_cell = str(cell)
                 wrapped = [
@@ -1663,8 +1665,6 @@ def _wrap_text_to_colwidths(list_of_lists, colwidths, numparses=True, break_long
                     if line.strip() != ""
                 ]
                 new_row.append("\n".join(wrapped))
-            else:
-                new_row.append(cell)
         result.append(new_row)
 
     return result
