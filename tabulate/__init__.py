@@ -1544,12 +1544,6 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
                 keys.extend(firstdict.keys())
                 uniq_keys.update(keys)
                 rows = rows[1:]
-            for row in rows:
-                for k in row.keys():
-                    # Save unique items in input order
-                    if k not in uniq_keys:
-                        keys.append(k)
-                        uniq_keys.add(k)
             if headers == "keys":
                 headers = keys
             elif isinstance(headers, dict):
