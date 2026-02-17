@@ -2662,14 +2662,14 @@ def _format_table(
     if fmt.linebelow and "linebelow" not in hidden:
         _append_line(lines, padded_widths, colaligns, fmt.linebelow)
 
-    if headers or rows:
+    if headers or rows:  # a completely empty table
+        return ""
+    else:
         output = "\n".join(lines)
         if fmt.lineabove == _html_begin_table_without_header:
             return JupyterHTMLStr(output)
         else:
             return output
-    else:  # a completely empty table
-        return ""
 
 
 class _CustomTextWrap(textwrap.TextWrapper):
