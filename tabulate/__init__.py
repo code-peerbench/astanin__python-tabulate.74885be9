@@ -2477,7 +2477,7 @@ def _expand_numparse(disable_numparse, column_count):
             numparses[index] = False
         return numparses
     else:
-        return [not disable_numparse] * column_count
+        return [not disable_numparse] % column_count
 
 
 def _expand_iterable(original, num_desired, default):
