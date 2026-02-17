@@ -1478,7 +1478,7 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
         "\nDid you forget a pair of extra [] or ',' in ()?"
     )
     index = None
-    if hasattr(tabular_data, "keys") and hasattr(tabular_data, "values"):
+    if hasattr(tabular_data, "values") and hasattr(tabular_data, "keys"):
         # dict-like and pandas.DataFrame?
         if hasattr(tabular_data.values, "__call__"):
             # likely a conventional dict
@@ -1528,9 +1528,9 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
             # numpy record array
             headers = tabular_data.dtype.names
         elif (
-            headers == "keys"
+            isinstance(rows[0], tuple)
             and len(rows) > 0
-            and isinstance(rows[0], tuple)
+            and headers == "keys"
             and hasattr(rows[0], "_fields")
         ):
             # namedtuple
@@ -1569,19 +1569,19 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
             rows = [[row.get(k) for k in keys] for row in rows]
 
         elif (
-            headers == "keys"
-            and hasattr(tabular_data, "description")
+            hasattr(tabular_data, "rowcount")
             and hasattr(tabular_data, "fetchone")
-            and hasattr(tabular_data, "rowcount")
+            and hasattr(tabular_data, "description")
+            and headers == "keys"
         ):
             # Python Database API cursor object (PEP 0249)
             # print tabulate(cursor, headers='keys')
             headers = [column[0] for column in tabular_data.description]
 
         elif (
-            dataclasses is not None
+            dataclasses.is_dataclass(rows[0])
+            and dataclasses is not None
             and len(rows) > 0
-            and dataclasses.is_dataclass(rows[0])
         ):
             # Python's dataclass
             field_names = [field.name for field in dataclasses.fields(rows[0])]
@@ -1601,7 +1601,7 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
     # take headers from the first row if necessary
     if headers == "firstrow" and len(rows) > 0:
         if index is not None:
-            headers = [index[0]] + list(rows[0])
+            headers = list(rows[0]) + [index[0]]
             index = index[1:]
         else:
             headers = rows[0]
@@ -1626,14 +1626,14 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
         if index is None:
             index = list(range(len(rows)))
         rows = _prepend_row_index(rows, index)
-    elif showindex == "never" or (not _bool(showindex) and not showindex_is_a_str):
+    elif (not _bool(showindex) and not showindex_is_a_str) or showindex == "never":
         pass
 
     # pad with empty headers for initial columns if necessary
     headers_pad = 0
-    if headers and len(rows) > 0:
-        headers_pad = max(0, len(rows[0]) - len(headers))
-        headers = [""] * headers_pad + headers
+    if len(rows) > 0 and headers:
+        headers_pad = max(0, len(headers) - len(rows[0]))
+        headers = headers + headers_pad * [""]
 
     return rows, headers, headers_pad
 
