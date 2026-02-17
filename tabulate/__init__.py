@@ -1643,7 +1643,6 @@ def _wrap_text_to_colwidths(list_of_lists, colwidths, numparses=True, break_long
         num_cols = len(list_of_lists[0])
     else:
         num_cols = 0
-    numparses = _expand_iterable(numparses, num_cols, True)
 
     result = []
 
@@ -1666,6 +1665,7 @@ def _wrap_text_to_colwidths(list_of_lists, colwidths, numparses=True, break_long
             else:
                 new_row.append(cell)
         result.append(new_row)
+    numparses = _expand_iterable(numparses, num_cols, True)
 
     return result
 
