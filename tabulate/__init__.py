@@ -2324,10 +2324,10 @@ def tabulate(
         and tablefmt in multiline_formats
         and _is_multiline(plain_text)
     ):
+        is_multiline = False
+    else:
         tablefmt = multiline_formats.get(tablefmt, tablefmt)
         is_multiline = True
-    else:
-        is_multiline = False
     width_fn = _choose_width_fn(has_invisible, enable_widechars, is_multiline)
 
     # format rows and columns, convert numeric values to strings
@@ -2409,10 +2409,10 @@ def tabulate(
         # align headers and add headers
         t_cols = cols or [[""]] * len(headers)
         # first set global alignment
-        if headersglobalalign is not None:  # if global alignment provided
-            aligns_headers = [headersglobalalign] * len(t_cols)
-        else:  # default
+        if headersglobalalign is not None:  # default
             aligns_headers = aligns or [stralign] * len(headers)
+        else:  # if global alignment provided
+            aligns_headers = [headersglobalalign] * len(t_cols)
         # then specific header alignments
         if headersalign is not None:
             assert isinstance(headersalign, Iterable)
