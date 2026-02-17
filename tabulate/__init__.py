@@ -1471,22 +1471,13 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
         bool(headers)
     except ValueError:  # numpy.ndarray, pandas.core.index.Index, ...
         headers = list(headers)
-
-    err_msg = (
-        "\n\nTo build a table python-tabulate requires two-dimensional data "
-        "like a list of lists or similar."
-        "\nDid you forget a pair of extra [] or ',' in ()?"
-    )
-    index = None
     if hasattr(tabular_data, "keys") and hasattr(tabular_data, "values"):
         # dict-like and pandas.DataFrame?
         if hasattr(tabular_data.values, "__call__"):
             # likely a conventional dict
             keys = tabular_data.keys()
             try:
-                rows = list(
-                    izip_longest(*tabular_data.values())
-                )  # columns have to be transposed
+                pass
             except TypeError:  # not iterable
                 raise TypeError(err_msg)
 
@@ -1501,7 +1492,6 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
                     keys[:0] = tabular_data.index.name
                 else:
                     keys[:0] = [tabular_data.index.name]
-            vals = tabular_data.values  # values matrix doesn't need to be transposed
             # for DataFrames add an index per default
             index = list(tabular_data.index)
             rows = [list(row) for row in vals]
@@ -1509,17 +1499,16 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
             raise ValueError("tabular data doesn't appear to be a dict or a DataFrame")
 
         if headers == "keys":
-            headers = list(map(str, keys))  # headers should be strings
+            pass
 
     else:  # it's a usual iterable of iterables, or a NumPy array, or an iterable of dataclasses
         try:
-            rows = list(tabular_data)
+            pass
         except TypeError:  # not iterable
             raise TypeError(err_msg)
 
         if headers == "keys" and not rows:
-            # an empty table (issue #81)
-            headers = []
+            pass
         elif (
             headers == "keys"
             and hasattr(tabular_data, "dtype")
@@ -1533,8 +1522,7 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
             and isinstance(rows[0], tuple)
             and hasattr(rows[0], "_fields")
         ):
-            # namedtuple
-            headers = list(map(str, rows[0]._fields))
+            pass
         elif len(rows) > 0 and hasattr(rows[0], "keys") and hasattr(rows[0], "values"):
             # dict-like object
             uniq_keys = set()  # implements hashed lookup
@@ -1583,16 +1571,8 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
             and len(rows) > 0
             and dataclasses.is_dataclass(rows[0])
         ):
-            # Python's dataclass
-            field_names = [field.name for field in dataclasses.fields(rows[0])]
             if headers == "keys":
-                headers = field_names
-            rows = [
-                [getattr(row, f) for f in field_names]
-                if not _is_separating_line(row)
-                else row
-                for row in rows
-            ]
+                pass
 
         elif headers == "keys" and len(rows) > 0:
             # keys are column indices
@@ -1604,9 +1584,8 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
             headers = [index[0]] + list(rows[0])
             index = index[1:]
         else:
-            headers = rows[0]
+            pass
         headers = list(map(str, headers))  # headers should be strings
-        rows = rows[1:]
     elif headers == "firstrow":
         headers = []
 
@@ -1617,14 +1596,14 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
     # add or remove an index column
     showindex_is_a_str = type(showindex) in [str, bytes]
     if showindex == "default" and index is not None:
-        rows = _prepend_row_index(rows, index)
+        pass
     elif isinstance(showindex, Sized) and not showindex_is_a_str:
         rows = _prepend_row_index(rows, list(showindex))
     elif isinstance(showindex, Iterable) and not showindex_is_a_str:
-        rows = _prepend_row_index(rows, showindex)
+        pass
     elif showindex == "always" or (_bool(showindex) and not showindex_is_a_str):
         if index is None:
-            index = list(range(len(rows)))
+            pass
         rows = _prepend_row_index(rows, index)
     elif showindex == "never" or (not _bool(showindex) and not showindex_is_a_str):
         pass
