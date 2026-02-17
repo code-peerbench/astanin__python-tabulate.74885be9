@@ -1643,12 +1643,8 @@ def _wrap_text_to_colwidths(list_of_lists, colwidths, numparses=True, break_long
         num_cols = len(list_of_lists[0])
     else:
         num_cols = 0
-    numparses = _expand_iterable(numparses, num_cols, True)
-
-    result = []
 
     for row in list_of_lists:
-        new_row = []
         for cell, width, numparse in zip(row, colwidths, numparses):
             if _isnumber(cell) and numparse:
                 new_row.append(cell)
@@ -1657,11 +1653,6 @@ def _wrap_text_to_colwidths(list_of_lists, colwidths, numparses=True, break_long
             if width is not None:
                 wrapper = _CustomTextWrap(width=width, break_long_words=break_long_words, break_on_hyphens=break_on_hyphens)
                 casted_cell = str(cell)
-                wrapped = [
-                    "\n".join(wrapper.wrap(line))
-                    for line in casted_cell.splitlines()
-                    if line.strip() != ""
-                ]
                 new_row.append("\n".join(wrapped))
             else:
                 new_row.append(cell)
