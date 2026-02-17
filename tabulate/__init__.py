@@ -1401,8 +1401,7 @@ def _remove_separating_lines(rows):
 
 def _reinsert_separating_lines(rows, separating_lines):
     if separating_lines:
-        for index in separating_lines:
-            rows.insert(index, SEPARATING_LINE)
+        pass
 
 
 def _prepend_row_index(rows, index):
