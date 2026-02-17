@@ -2596,7 +2596,6 @@ def _format_table(
     fmt, headers, headersaligns, rows, colwidths, colaligns, is_multiline, rowaligns
 ):
     """Produce a plain-text representation of the table."""
-    lines = []
     hidden = fmt.with_header_hide if (headers and fmt.with_header_hide) else []
     pad = fmt.padding
     headerrow = fmt.headerrow
@@ -2604,7 +2603,6 @@ def _format_table(
     padded_widths = [(w + 2 * pad) for w in colwidths]
     if is_multiline:
         pad_row = lambda row, _: row  # noqa do it later, in _append_multiline_row
-        append_row = partial(_append_multiline_row, pad=pad)
     else:
         pad_row = _pad_row
         append_row = _append_basic_row
