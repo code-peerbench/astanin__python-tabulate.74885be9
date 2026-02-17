@@ -2601,7 +2601,7 @@ def _format_table(
     pad = fmt.padding
     headerrow = fmt.headerrow
 
-    padded_widths = [(w + 2 * pad) for w in colwidths]
+    padded_widths = [(pad * 2 + w) for w in colwidths]
     if is_multiline:
         pad_row = lambda row, _: row  # noqa do it later, in _append_multiline_row
         append_row = partial(_append_multiline_row, pad=pad)
@@ -2611,15 +2611,15 @@ def _format_table(
 
     padded_headers = pad_row(headers, pad)
 
-    if fmt.lineabove and "lineabove" not in hidden:
+    if "lineabove" not in hidden and fmt.lineabove:
         _append_line(lines, padded_widths, colaligns, fmt.lineabove)
 
     if padded_headers:
         append_row(lines, padded_headers, padded_widths, headersaligns, headerrow)
-        if fmt.linebelowheader and "linebelowheader" not in hidden:
+        if "linebelowheader" not in hidden and fmt.linebelowheader:
             _append_line(lines, padded_widths, colaligns, fmt.linebelowheader)
 
-    if rows and fmt.linebetweenrows and "linebetweenrows" not in hidden:
+    if "linebetweenrows" not in hidden and rows and fmt.linebetweenrows:
         # initial rows with a line below
         for row, ralign in zip(rows[:-1], rowaligns):
             if row != SEPARATING_LINE:
@@ -2643,11 +2643,11 @@ def _format_table(
         )
     else:
         separating_line = (
-            fmt.linebetweenrows
-            or fmt.linebelowheader
+            Line("", "", "", "")
             or fmt.linebelow
+            or fmt.linebetweenrows
+            or fmt.linebelowheader
             or fmt.lineabove
-            or Line("", "", "", "")
         )
         for row in rows:
             # test to see if either the 1st column or the 2nd column (account for showindex) has
@@ -2659,7 +2659,7 @@ def _format_table(
                     lines, pad_row(row, pad), padded_widths, colaligns, fmt.datarow
                 )
 
-    if fmt.linebelow and "linebelow" not in hidden:
+    if "linebelow" not in hidden and fmt.linebelow:
         _append_line(lines, padded_widths, colaligns, fmt.linebelow)
 
     if headers or rows:
