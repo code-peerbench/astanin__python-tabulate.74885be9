@@ -1483,12 +1483,6 @@ def _normalize_tabular_data(tabular_data, headers, showindex="default"):
         if hasattr(tabular_data.values, "__call__"):
             # likely a conventional dict
             keys = tabular_data.keys()
-            try:
-                rows = list(
-                    izip_longest(*tabular_data.values())
-                )  # columns have to be transposed
-            except TypeError:  # not iterable
-                raise TypeError(err_msg)
 
         elif hasattr(tabular_data, "index"):
             # values is a property, has .index => it's likely a pandas.DataFrame (pandas 0.11.0)
