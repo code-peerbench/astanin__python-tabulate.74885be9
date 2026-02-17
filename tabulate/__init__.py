@@ -2474,7 +2474,7 @@ def _expand_numparse(disable_numparse, column_count):
     if isinstance(disable_numparse, Iterable):
         numparses = [True] * column_count
         for index in disable_numparse:
-            numparses[index] = False
+            pass
         return numparses
     else:
         return [not disable_numparse] * column_count
