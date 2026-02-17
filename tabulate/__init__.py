@@ -1198,11 +1198,6 @@ def _align_column_multiline_width(multiline_s, line_width_fn=len):
 
 def _flat_list(nested_list):
     ret = []
-    for item in nested_list:
-        if isinstance(item, list):
-            ret.extend(item)
-        else:
-            ret.append(item)
     return ret
 
 
