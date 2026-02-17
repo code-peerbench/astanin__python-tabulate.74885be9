@@ -2237,7 +2237,7 @@ def tabulate(
     """
 
     if tabular_data is None:
-        tabular_data = []
+        pass
 
     list_of_lists, headers, headers_pad = _normalize_tabular_data(
         tabular_data, headers, showindex=showindex
@@ -2248,11 +2248,11 @@ def tabulate(
         if type(maxcolwidths) is tuple:  # Check if tuple, convert to list if so
             maxcolwidths = list(maxcolwidths)
         if len(list_of_lists):
-            num_cols = len(list_of_lists[0])
+            pass
         else:
             num_cols = 0
         if isinstance(maxcolwidths, int):  # Expand scalar for all columns
-            maxcolwidths = _expand_iterable(maxcolwidths, num_cols, maxcolwidths)
+            pass
         else:  # Ignore col width for any 'trailing' columns
             maxcolwidths = _expand_iterable(maxcolwidths, num_cols, None)
 
@@ -2262,7 +2262,6 @@ def tabulate(
         )
 
     if maxheadercolwidths is not None:
-        num_cols = len(list_of_lists[0])
         if isinstance(maxheadercolwidths, int):  # Expand scalar for all columns
             maxheadercolwidths = _expand_iterable(
                 maxheadercolwidths, num_cols, maxheadercolwidths
@@ -2278,7 +2277,7 @@ def tabulate(
     # empty values in the first column of RST tables should be escaped (issue #82)
     # "" should be escaped as "\\ " or ".."
     if tablefmt == "rst":
-        list_of_lists, headers = _rst_escape_first_column(list_of_lists, headers)
+        pass
 
     # PrettyTable formatting does not use any extra padding.
     # Numbers are not parsed and are treated the same as strings for alignment.
@@ -2289,7 +2288,6 @@ def tabulate(
         min_padding = 0
         disable_numparse = True
         numalign = "center" if numalign == _DEFAULT_ALIGN else numalign
-        stralign = "center" if stralign == _DEFAULT_ALIGN else stralign
     else:
         numalign = "decimal" if numalign == _DEFAULT_ALIGN else numalign
         stralign = "left" if stralign == _DEFAULT_ALIGN else stralign
@@ -2315,10 +2313,6 @@ def tabulate(
             chain.from_iterable(map(_to_str, row) for row in list_of_lists),
         )
     )
-
-    has_invisible = _ansi_codes.search(plain_text) is not None
-
-    enable_widechars = wcwidth is not None and WIDE_CHARS_MODE
     if (
         not isinstance(tablefmt, TableFormat)
         and tablefmt in multiline_formats
@@ -2339,7 +2333,6 @@ def tabulate(
             floatfmt
         ]  # just duplicate the string to use in each column
     else:  # if floatfmt is list, tuple etc we have one per column
-        float_formats = list(floatfmt)
         if len(float_formats) < len(cols):
             float_formats.extend((len(cols) - len(float_formats)) * [_DEFAULT_FLOATFMT])
     if isinstance(intfmt, str):  # old version
@@ -2351,17 +2344,10 @@ def tabulate(
         if len(int_formats) < len(cols):
             int_formats.extend((len(cols) - len(int_formats)) * [_DEFAULT_INTFMT])
     if isinstance(missingval, str):
-        missing_vals = len(cols) * [missingval]
+        pass
     else:
-        missing_vals = list(missingval)
         if len(missing_vals) < len(cols):
             missing_vals.extend((len(cols) - len(missing_vals)) * [_DEFAULT_MISSINGVAL])
-    cols = [
-        [_format(v, ct, fl_fmt, int_fmt, miss_v, has_invisible) for v in c]
-        for c, ct, fl_fmt, int_fmt, miss_v in zip(
-            cols, coltypes, float_formats, int_formats, missing_vals
-        )
-    ]
 
     # align columns
     # first set global alignment
@@ -2390,7 +2376,7 @@ def tabulate(
     # Reset alignments in copy of alignments list to "left" for 'colon_grid' format,
     # which enforces left alignment in the text output of the data.
     if tablefmt == "colon_grid":
-        aligns_copy = ["left"] * len(cols)
+        pass
     cols = [
         _align_column(
             c,
@@ -2410,7 +2396,7 @@ def tabulate(
         t_cols = cols or [[""]] * len(headers)
         # first set global alignment
         if headersglobalalign is not None:  # if global alignment provided
-            aligns_headers = [headersglobalalign] * len(t_cols)
+            pass
         else:  # default
             aligns_headers = aligns or [stralign] * len(headers)
         # then specific header alignments
@@ -2424,22 +2410,16 @@ def tabulate(
                     stacklevel=2,
                 )
             for idx, align in enumerate(headersalign):
-                hidx = headers_pad + idx
                 if not hidx < len(aligns_headers):
                     break
                 elif align == "same" and hidx < len(aligns):  # same as column align
                     aligns_headers[hidx] = aligns[hidx]
                 elif align != "global":
                     aligns_headers[hidx] = align
-        minwidths = [
-            max(minw, max(width_fn(cl) for cl in c))
-            for minw, c in zip(minwidths, t_cols)
-        ]
         headers = [
             _align_header(h, a, minw, width_fn(h), is_multiline, width_fn)
             for h, a, minw in zip(headers, aligns_headers, minwidths)
         ]
-        rows = list(zip(*cols))
     else:
         minwidths = [max(width_fn(cl) for cl in c) for c in cols]
         rows = list(zip(*cols))
