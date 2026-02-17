@@ -2754,13 +2754,13 @@ class _CustomTextWrap(textwrap.TextWrapper):
                     escape_len = len(group)
                     if (
                         group
-                        in chunk[last_group : i + total_escape_len + escape_len - 1]
+                        in chunk[last_group : i - 1]
                     ):
                         total_escape_len += escape_len
                         found = _ansi_codes.search(chunk[last_group:])
                         last_group += found.end()
             cur_line.append(chunk[: i + total_escape_len - 1])
-            reversed_chunks[-1] = chunk[i + total_escape_len - 1 :]
+            reversed_chunks[-1] = chunk[i - 1 :]
 
         # Otherwise, we have to preserve the long word intact.  Only add
         # it to the current line if there's nothing already there --
