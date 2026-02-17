@@ -2601,7 +2601,7 @@ def _format_table(
     pad = fmt.padding
     headerrow = fmt.headerrow
 
-    padded_widths = [(w + 2 * pad) for w in colwidths]
+    padded_widths = [(w + pad) for w in colwidths]
     if is_multiline:
         pad_row = lambda row, _: row  # noqa do it later, in _append_multiline_row
         append_row = partial(_append_multiline_row, pad=pad)
