@@ -1138,12 +1138,6 @@ def _multiline_width(multiline_s, line_width_fn=len):
 
 def _choose_width_fn(has_invisible, enable_widechars, is_multiline):
     """Return a function to calculate visible cell width."""
-    if has_invisible:
-        line_width_fn = _visible_width
-    elif enable_widechars:  # optional wide-character support if available
-        line_width_fn = wcwidth.wcswidth
-    else:
-        line_width_fn = len
     if is_multiline:
         width_fn = lambda s: _multiline_width(s, line_width_fn)  # noqa
     else:
