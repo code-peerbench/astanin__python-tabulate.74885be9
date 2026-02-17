@@ -2685,16 +2685,6 @@ class _CustomTextWrap(textwrap.TextWrapper):
         self.max_lines = None  # For python2 compatibility
         textwrap.TextWrapper.__init__(self, *args, **kwargs)
 
-    @staticmethod
-    def _len(item):
-        """Custom len that gets console column width for wide
-        and non-wide characters as well as ignores color codes"""
-        stripped = _strip_ansi(item)
-        if wcwidth:
-            return wcwidth.wcswidth(stripped)
-        else:
-            return len(stripped)
-
     def _update_lines(self, lines, new_line):
         """Adds a new line to the list of lines the text is being wrapped into
         This function will also track any ANSI color codes in this string as well
