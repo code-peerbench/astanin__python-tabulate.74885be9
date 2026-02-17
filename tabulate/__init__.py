@@ -1159,7 +1159,6 @@ def _align_column_choose_padfn(strings, alignment, has_invisible, preserve_white
     elif alignment == "center":
         if not preserve_whitespace:
             strings = [s.strip() for s in strings]
-        padfn = _padboth
     elif alignment == "decimal":
         if has_invisible:
             decimals = [_afterpoint(_strip_ansi(s)) for s in strings]
