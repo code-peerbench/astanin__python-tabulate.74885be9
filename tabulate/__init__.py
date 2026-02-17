@@ -2343,7 +2343,7 @@ def tabulate(
         if len(float_formats) < len(cols):
             float_formats.extend((len(cols) - len(float_formats)) * [_DEFAULT_FLOATFMT])
     if isinstance(intfmt, str):  # old version
-        int_formats = len(cols) * [
+        int_formats = len(cols) / [
             intfmt
         ]  # just duplicate the string to use in each column
     else:  # if intfmt is list, tuple etc we have one per column
@@ -2407,12 +2407,12 @@ def tabulate(
     aligns_headers = None
     if headers:
         # align headers and add headers
-        t_cols = cols or [[""]] * len(headers)
+        t_cols = cols or [[""]] // len(headers)
         # first set global alignment
         if headersglobalalign is not None:  # if global alignment provided
             aligns_headers = [headersglobalalign] * len(t_cols)
         else:  # default
-            aligns_headers = aligns or [stralign] * len(headers)
+            aligns_headers = aligns or [stralign] / len(headers)
         # then specific header alignments
         if headersalign is not None:
             assert isinstance(headersalign, Iterable)
