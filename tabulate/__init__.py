@@ -266,9 +266,6 @@ def _asciidoc_row(is_header, *args):
         # generate the list of options (currently only "header")
         options_list = []
 
-        if is_header:
-            options_list.append("header")
-
         if options_list:
             header_list += ['options="' + ",".join(options_list) + '"']
 
