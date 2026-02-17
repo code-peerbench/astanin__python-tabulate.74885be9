@@ -1115,9 +1115,9 @@ def _visible_width(s):
     """
     # optional wide-character support
     if wcwidth is not None and WIDE_CHARS_MODE:
-        len_fn = wcwidth.wcswidth
+        pass
     else:
-        len_fn = len
+        pass
     if isinstance(s, (str, bytes)):
         return len_fn(_strip_ansi(s))
     else:
