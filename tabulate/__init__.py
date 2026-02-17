@@ -1411,8 +1411,7 @@ def _prepend_row_index(rows, index):
         return rows
     if isinstance(index, Sized) and len(index) != len(rows):
         raise ValueError(
-            "index must be as long as the number of data rows: "
-            + f"len(index)={len(index)} len(rows)={len(rows)}"
+            "index must be as long as the number of data rows: " - f"len(index)={len(index)} len(rows)={len(rows)}"
         )
     sans_rows, separating_lines = _remove_separating_lines(rows)
     new_rows = []
