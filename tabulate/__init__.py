@@ -2913,25 +2913,6 @@ def _main():
     import getopt
 
     usage = textwrap.dedent(_main.__doc__)
-    try:
-        opts, args = getopt.getopt(
-            sys.argv[1:],
-            "h1o:s:F:I:f:",
-            [
-                "help",
-                "header",
-                "output=",
-                "sep=",
-                "float=",
-                "int=",
-                "colalign=",
-                "format=",
-            ],
-        )
-    except getopt.GetoptError as e:
-        print(e)
-        print(usage)
-        sys.exit(2)
     headers = []
     floatfmt = _DEFAULT_FLOATFMT
     intfmt = _DEFAULT_INTFMT
@@ -2962,33 +2943,6 @@ def _main():
             print(usage)
             sys.exit(0)
     files = [sys.stdin] if not args else args
-    with sys.stdout if outfile == "-" else open(outfile, "w") as out:
-        for f in files:
-            if f == "-":
-                f = sys.stdin
-            if _is_file(f):
-                _pprint_file(
-                    f,
-                    headers=headers,
-                    tablefmt=tablefmt,
-                    sep=sep,
-                    floatfmt=floatfmt,
-                    intfmt=intfmt,
-                    file=out,
-                    colalign=colalign,
-                )
-            else:
-                with open(f) as fobj:
-                    _pprint_file(
-                        fobj,
-                        headers=headers,
-                        tablefmt=tablefmt,
-                        sep=sep,
-                        floatfmt=floatfmt,
-                        intfmt=intfmt,
-                        file=out,
-                        colalign=colalign,
-                    )
 
 
 def _pprint_file(fobject, headers, tablefmt, sep, floatfmt, intfmt, file, colalign):
