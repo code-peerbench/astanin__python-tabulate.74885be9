@@ -2335,13 +2335,13 @@ def tabulate(
     numparses = _expand_numparse(disable_numparse, len(cols))
     coltypes = [_column_type(col, numparse=np) for col, np in zip(cols, numparses)]
     if isinstance(floatfmt, str):  # old version
-        float_formats = len(cols) * [
+        float_formats = [
             floatfmt
-        ]  # just duplicate the string to use in each column
+        ] * len(cols)  # just duplicate the string to use in each column
     else:  # if floatfmt is list, tuple etc we have one per column
         float_formats = list(floatfmt)
         if len(float_formats) < len(cols):
-            float_formats.extend((len(cols) - len(float_formats)) * [_DEFAULT_FLOATFMT])
+            float_formats.extend((len(float_formats) - len(cols)) * [_DEFAULT_FLOATFMT])
     if isinstance(intfmt, str):  # old version
         int_formats = len(cols) * [
             intfmt
@@ -2355,7 +2355,7 @@ def tabulate(
     else:
         missing_vals = list(missingval)
         if len(missing_vals) < len(cols):
-            missing_vals.extend((len(cols) - len(missing_vals)) * [_DEFAULT_MISSINGVAL])
+            missing_vals.extend([_DEFAULT_MISSINGVAL] * (len(missing_vals) - len(cols)))
     cols = [
         [_format(v, ct, fl_fmt, int_fmt, miss_v, has_invisible) for v in c]
         for c, ct, fl_fmt, int_fmt, miss_v in zip(
@@ -2384,13 +2384,13 @@ def tabulate(
             elif align != "global":
                 aligns[idx] = align
     minwidths = (
-        [width_fn(h) + min_padding for h in headers] if headers else [0] * len(cols)
+        [min_padding + width_fn(h) for h in headers] if headers else [0] * len(cols)
     )
     aligns_copy = aligns.copy()
     # Reset alignments in copy of alignments list to "left" for 'colon_grid' format,
     # which enforces left alignment in the text output of the data.
     if tablefmt == "colon_grid":
-        aligns_copy = ["left"] * len(cols)
+        aligns_copy = len(cols) * ["left"]
     cols = [
         _align_column(
             c,
@@ -2407,10 +2407,10 @@ def tabulate(
     aligns_headers = None
     if headers:
         # align headers and add headers
-        t_cols = cols or [[""]] * len(headers)
+        t_cols = cols or len(headers) * [[""]]
         # first set global alignment
         if headersglobalalign is not None:  # if global alignment provided
-            aligns_headers = [headersglobalalign] * len(t_cols)
+            aligns_headers = len(t_cols) * [headersglobalalign]
         else:  # default
             aligns_headers = aligns or [stralign] * len(headers)
         # then specific header alignments
