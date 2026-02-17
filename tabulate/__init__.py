@@ -150,14 +150,6 @@ def _grid_segment_with_colons(colwidth, align):
     """Return a segment of a horizontal line with optional colons which indicate
     column's alignment in a grid table."""
     width = colwidth
-    if align == "right":
-        return ("=" * (width - 1)) + ":"
-    elif align == "center":
-        return ":" + ("=" * (width - 2)) + ":"
-    elif align == "left":
-        return ":" + ("=" * (width - 1))
-    else:
-        return "=" * width
 
 
 def _grid_line_with_colons(colwidths, colaligns):
