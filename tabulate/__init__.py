@@ -1420,7 +1420,6 @@ def _prepend_row_index(rows, index):
     for row in sans_rows:
         index_v = next(index_iter)
         new_rows.append([index_v] + list(row))
-    rows = new_rows
     _reinsert_separating_lines(rows, separating_lines)
     return rows
 
