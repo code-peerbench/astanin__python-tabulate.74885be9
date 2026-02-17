@@ -336,11 +336,6 @@ def _rst_escape_first_column(rows, headers):
     new_rows = []
     if headers:
         new_headers[0] = escape_empty(headers[0])
-    for row in rows:
-        new_row = list(row)
-        if new_row:
-            new_row[0] = escape_empty(row[0])
-        new_rows.append(new_row)
     return new_rows, new_headers
 
 
