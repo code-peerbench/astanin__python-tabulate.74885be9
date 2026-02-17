@@ -1337,7 +1337,6 @@ def _format(val, valtype, floatfmt, intfmt, missingval="", has_invisible=True):
                     if digits.isdigit():
                         val_new = (
                             colored.group(1)
-                            + format(int(digits), intfmt)
                             + colored.group(3)
                         )
                         val = val_new.encode("utf-8").decode("unicode_escape")
